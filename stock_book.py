@@ -4,10 +4,53 @@ import pandas as pd
 
 st.set_page_config(page_icon="📈",page_title="Welcome to stock book")
 
+stocks = [
+    "AAPL", "ABBV", "ABNB", "ABT", "ACN", "ADBE", "ADP", "AMAT", "AMD", "AMGN",
+    "AMT", "AMZN", "APD", "ARM", "ASML", "AVGO", "AXP", "BA", "BAC", "BK",
+    "BKNG", "BLK", "BMY", "BRK-B", "BSX", "C", "CAT", "CI", "CL", "CMCSA",
+    "COIN", "COST", "CRM", "CRWD", "CSCO", "CVX", "DE", "DHR", "DIS", "DUK",
+    "ELV", "EOG", "EQR", "FDX", "GD", "GE", "GILD", "GOOG", "GOOGL", "GS",
+    "HD", "HON", "HUM", "IBM", "ICE", "INTC", "INTU", "ISRG", "JNJ", "JPM",
+    "KO", "LIN", "LLY", "LMT", "LOW", "MA", "MCD", "MDLZ", "META", "MMC",
+    "MO", "MRK", "MS", "MSFT", "MU", "NEE", "NFLX", "NKE", "NOW", "NVDA",
+    "ORCL", "PANW", "PEP", "PFE", "PG", "PLD", "PLTR", "PM", "PSA", "PYPL",
+    "QCOM", "REGN", "RTX", "SBUX", "SCHW", "SHOP", "SLB", "SO", "SPGI", "T",
+    "TGT", "TJX", "TMO", "TSLA", "TXN", "UBER", "UNH", "UNP", "UPS", "V",
+    "VZ", "WFC", "WM", "WMT", "XOM",
+    "ABB.NS", "ADANIENSOL.NS", "ADANIENT.NS", "ADANIGREEN.NS", "ADANIPORTS.NS",
+    "ADANIPOWER.NS", "AMBUJACEM.NS", "APOLLOHOSP.NS", "ASHOKLEY.NS", "ASIANPAINT.NS",
+    "ATGL.NS", "AUROPHARMA.NS", "AXISBANK.NS", "BAJAJ-AUTO.NS", "BAJAJFINSV.NS",
+    "BAJAJHLDNG.NS", "BAJFINANCE.NS", "BANKBARODA.NS", "BEL.NS", "BERGEPAINT.NS",
+    "BHARATFORG.NS", "BHARTIARTL.NS", "BHEL.NS", "BOSCHLTD.NS", "BPCL.NS",
+    "BRITANNIA.NS", "CANBK.NS", "CGPOWER.NS", "CHOLAFIN.NS", "CIPLA.NS",
+    "COALINDIA.NS", "COLPAL.NS", "DABUR.NS", "DIVISLAB.NS", "DIXON.NS",
+    "DLF.NS", "DMART.NS", "DRREDDY.NS", "EICHERMOT.NS", "ETERNAL.NS",
+    "FEDERALBNK.NS", "GAIL.NS", "GODREJCP.NS", "GRASIM.NS", "HAL.NS",
+    "HAVELLS.NS", "HCLTECH.NS", "HDFCAMC.NS", "HDFCBANK.NS", "HDFCLIFE.NS",
+    "HEROMOTOCO.NS", "HINDALCO.NS", "HINDUNILVR.NS", "HYUNDAI.NS", "ICICIBANK.NS",
+    "ICICIGI.NS", "ICICIPRULI.NS", "IDEA.NS", "IDFCFIRSTB.NS", "INDHOTEL.NS",
+    "INDIGO.NS", "INDUSINDBK.NS", "INDUSTOWER.NS", "INFY.NS", "IOC.NS",
+    "IRCTC.NS", "IREDA.NS", "IRFC.NS", "ITC.NS", "JINDALSTEL.NS",
+    "JIOFIN.NS", "JSWENERGY.NS", "JSWSTEEL.NS", "KOTAKBANK.NS", "KPITTECH.NS",
+    "LICI.NS", "LODHA.NS", "LT.NS", "LTIM.NS", "LUPIN.NS",
+    "M&M.NS", "MARICO.NS", "MARUTI.NS", "MAXHEALTH.NS", "MAZDOCK.NS",
+    "MOTHERSON.NS", "MUTHOOTFIN.NS", "NAUKRI.NS", "NESTLEIND.NS", "NHPC.NS",
+    "NMDC.NS", "NTPC.NS", "NYKAA.NS", "ONGC.NS", "PAYTM.NS",
+    "PERSISTENT.NS", "PFC.NS", "PIDILITIND.NS", "PNB.NS", "POLYCAB.NS",
+    "POWERGRID.NS", "RECLTD.NS", "RELIANCE.NS", "RVNL.NS", "SAIL.NS",
+    "SBICARD.NS", "SBILIFE.NS", "SBIN.NS", "SHREECEM.NS", "SHRIRAMFIN.NS",
+    "SIEMENS.NS", "SOLARINDS.NS", "SUNPHARMA.NS", "SUZLON.NS", "SWIGGY.NS",
+    "TATACHEM.NS", "TATACONSUM.NS", "TATAELXSI.NS", "TATAPOWER.NS", "TATASTEEL.NS",
+    "TCS.NS", "TECHM.NS", "TITAN.NS", "TMCV.NS", "TMPV.NS",
+    "TORNTPHARM.NS", "TRENT.NS", "TVSMOTOR.NS", "ULTRACEMCO.NS", "UNIONBANK.NS",
+    "UNITDSPR.NS", "VBL.NS", "VEDL.NS", "WIPRO.NS", "YESBANK.NS",
+    "ZYDUSLIFE.NS"
+]
+
 st.title("📈 StockBook")
-st.caption("To know about application visit sidebar which located at top left corner (>>).")
-st.caption("Enter stock ticker,If information not found or N/A shown it means ticker is incorrect check it again.")
-st.caption("In comparison tab for better evaluation and understanding switch to desktop view.")
+st.caption("""->To know about application visit sidebar which located at top left corner (>>).  
+->Enter stock ticker,If information not found or N/A shown it means ticker is incorrect check it again.  
+->In comparison tab for better evaluation and understanding switch to desktop view""")
 side=st.sidebar
 if side:
     with st.sidebar:
@@ -20,11 +63,25 @@ if side:
         df.index=[1,2,3,4,5]
         st.write(df)
         st.text("For indian stocks NSE(National Stock Exchange) and BSE(Bombay Stock Exchange) is use as NS and BS respectively.")
-        st.text("To compare two stocks one should evaluate the terms like\n1)Valuation ratios \n2)Profitability & Performance \nFinancial Health & Risk \n4)Dividend & Returns \n5)Price Performance & HIstory")
-        
-tab1,tab2=st.tabs(["About stock","Compare two stocks"])
-with tab1:
-    a=st.text_input("Enter ticker of stock",placeholder="Enter ticker (eg.:-MSFT,RELIANCE.NS)")
+        st.text("To compare two stocks one should evaluate the terms like\n1)Valuation ratios \n2)Profitability & Performance "
+        "\n3)Financial Health & Risk \n4)Dividend & Returns \n5)Price Performance & HIstory")
+     
+choice = st.segmented_control(
+    label="Select View",
+    options=["About stock", "Compare two stock"],
+    default="About stock",
+    selection_mode="single",
+    label_visibility="collapsed"
+)
+
+if choice=="About stock":
+    a=st.selectbox("Enter or Search ticker of stock",
+                  options=stocks,
+                  index=None,
+                  accept_new_options=True,
+                  placeholder="Enter ticker (eg.:-MSFT,RELIANCE.NS)",
+                  key="stock_dropdown")
+    
     shows=st.button("Get Stock Info",type="primary")
     if shows:
         try:
@@ -90,13 +147,26 @@ with tab1:
         except KeyError:
             st.error("Not able to find data")
 
-with tab2:
+elif choice=="Compare two stock":
     col_1,col_2=st.columns(2)
-    col_3,col_4=st.columns(2)
     with col_1:
-        stock1=st.text_input("Enter the ticker of 1st stock",value=None,placeholder="Enter the stock ticker")
+        stock1= st.selectbox(
+            "Select 1st stock",
+            options=stocks,
+            index=None,
+            placeholder="Select or type 1st stock ticker",
+            accept_new_options=True,
+            key="stock1_dropdown"
+        )
     with col_2:
-        stock2=st.text_input("Enter the ticker of 2st stock",value=None,placeholder="Enter the stock ticker")
+        stock2= st.selectbox(
+            "Select 2nd stock",
+            options=stocks,
+            index=None,
+            placeholder="Select or type 2nd stock ticker",
+            accept_new_options=True,
+            key="stock2_dropdown"
+        )
     compare=st.button("Compare it",type='primary')
 
     if compare:
@@ -136,7 +206,7 @@ with tab2:
 
                 if isinstance(marcap_2,(int,float)):
                     marcap=f"{marcap_2:,}"
-                    
+                
                 st.subheader("🏢 Company Info")
                 column_1,column_2=st.columns(2)
 
@@ -224,13 +294,13 @@ with tab2:
                 with colfr1:
                     with st.container(border=True):
                         st.subheader(f"Financial Health & Risk of {stock_1}")
-                        st.metric(label="Debt-to-Equity",value=f"{de1}")
+                        st.metric(label="Debt-to_Equity",value=f"{de1}")
                         st.metric(label="Current Ratio",value=f"{cr1}")
 
                 with colfr2:
                     with st.container(border=True):
                         st.subheader(f"Financial Health & Risk of {stock_2}")
-                        st.metric(label="Debt-to-Equity",value=f"{de2}")
+                        st.metric(label="Debt-to_Equity",value=f"{de2}")
                         st.metric(label="Current Ratio",value=f"{cr2}")
 
                 st.divider()
@@ -276,6 +346,3 @@ with tab2:
                         data=info_2.history(period="1y")
                         close_data=data["Close"]
                         st.line_chart(close_data,x_label="Stock Price",y_label="Value in country currency")
-                        
-
-                        
